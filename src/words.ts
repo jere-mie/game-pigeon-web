@@ -131,18 +131,21 @@ function wordGame(id: string, title: string, rules: string) {
           if (trail) {
             const pad = $('.letters')
             pad.querySelector('svg')?.remove()
-            const pts = path.map((i) => {
-              const tile = pad.children[i] as HTMLElement
-              return [
-                tile.offsetLeft + tile.offsetWidth / 2,
-                tile.offsetTop + tile.offsetHeight / 2,
-              ].join(',')
-            })
-            if (pts.length > 1)
+            // Connect the edges, keeping each letter legible under the swipe.
+            if (path.length > 1) {
+              const links = path.slice(1).map((to, k) => {
+                const from = path[k]
+                const x = (from % 4) * 100 + 50
+                const y = Math.floor(from / 4) * 100 + 50
+                const dx = (to % 4) - (from % 4)
+                const dy = Math.floor(to / 4) - Math.floor(from / 4)
+                return `M${x + 30 * dx},${y + 30 * dy}l${40 * dx},${40 * dy}`
+              })
               pad.insertAdjacentHTML(
                 'beforeend',
-                `<svg class="trace"><polyline points="${pts.join(' ')}" stroke="#7041c8" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+                `<svg class="trace" aria-hidden="true" viewBox="0 0 400 400"><path d="${links.join(' ')}" stroke="#e3d6ff" stroke-width="9" fill="none" stroke-linecap="round"/></svg>`,
               )
+            }
           }
           $('.found').textContent = found.slice(-8).reverse().join('  ·  ')
         }
