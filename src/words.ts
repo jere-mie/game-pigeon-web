@@ -48,14 +48,23 @@ function puzzle(id: string) {
   if (id === 'trail') {
     // Seed a winding path to guarantee full words, then rotate or mirror it.
     const paths = [0, 1, 5, 4, 8, 12, 13, 9, 10, 14, 15, 11, 7, 6, 2, 3]
-    const letters = [...shuffled(parts).join(''), ...'EAIONRST'.charAt(random(8))]
+    const letters = [...shuffled(parts).join('')]
+    while (letters.length < paths.length) letters.push('EAIONRST'[random(8)])
     tiles = range(16).map((i) => letters[paths.indexOf(i)])
     for (let i = random(4); i > 0; i--)
       tiles = tiles.map((_, j) => tiles[12 - 4 * (j % 4) + Math.floor(j / 4)])
     if (random(2)) tiles.reverse()
   } else if (id === 'tiles') {
     const [a, b, c] = parts
-    tiles = shuffled([a.slice(0, 2), a.slice(2, 4), ...a.slice(4), b.slice(0, 2), ...b.slice(2), ...c])
+    tiles = shuffled([
+      a.slice(0, 2),
+      a.slice(2, 4),
+      ...a.slice(4),
+      b.slice(0, 2),
+      ...b.slice(2),
+      ...c,
+      'EAIOU'[random(5)],
+    ])
   } else tiles = shuffled([...parts[0]])
   return { tiles, found: [[] as string[], [] as string[]], ms: 0, started: false }
 }

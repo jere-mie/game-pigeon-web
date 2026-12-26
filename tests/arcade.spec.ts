@@ -194,8 +194,19 @@ test('word puzzle scoring, duplicate rejection and timer', async ({ page }) => {
   for (const id of ['tiles', 'trail']) {
     await start(page, id)
     await page.click('.wordStart button')
+    const tiles = page.locator('.letters button')
+    await expect(tiles).toHaveCount(id === 'trail' ? 16 : 12)
+    expect((await tiles.allTextContents()).every((t) => /^[A-Z]{1,2}$/.test(t))).toBe(true)
     await page.locator('.letters button').first().tap()
     await expect(page.locator('.letters .chosen')).toHaveCount(1)
+    if (id === 'trail') {
+      await tiles.nth(1).tap()
+      await expect(page.locator('.trace')).toHaveCount(1)
+      await tiles.nth(14).tap()
+      await expect(page.locator('.chosen')).toHaveCount(2)
+      await page.tap('#send')
+      await expect(page.locator('.chosen')).toHaveCount(0)
+    }
     await page.click('#back')
   }
 })
