@@ -1,0 +1,26 @@
+{
+  "name": "passplay",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc && vite build --base=/game-pigeon-web/",
+    "preview": "vite preview --base=/game-pigeon-web/",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/nunito": "^6.0.0",
+    "@fontsource/fredoka": "^6.0.0",
+    "chess.js": "^1.4.0",
+    "lucide": "^1.96.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "an-array-of-english-words": "^2.0.0",
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
